@@ -1,4 +1,4 @@
-import { chmodSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 interface PostsManifest {
@@ -82,10 +82,8 @@ function main(): void {
   validatePostsPayload(rawBytes.toString('utf8'));
 
   mkdirSync(outputDir, { recursive: true, mode: 0o755 });
-  chmodSync(outputDir, 0o755);
 
   writeFileSync(destinationPath, rawBytes, { mode: 0o644 });
-  chmodSync(destinationPath, 0o644);
 }
 
 try {
